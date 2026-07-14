@@ -1,0 +1,58 @@
+==========================================================================
+* GUIA DEFINITIVO: GITHUB A PROVA DE FALHAS (NO PENDRIVE)
+==========================================================================
+
+Para garantir que seu GitHub funcione em QUALQUER computador do SENAC, sem 
+perder a senha ao trocar de PC ou desligar a maquina, siga os passos abaixo
+COM BASTANTE ATENCAO. Faremos isso apenas UMA VEZ.
+
+--------------------------------------------------------------------------
+PASSO 1: Criar a sua Senha Especial (Token) no GitHub
+--------------------------------------------------------------------------
+1. Abra o navegador, entre no github.com e faca login.
+2. Va em Settings (Configuracoes) > Developer settings > Personal access tokens > Tokens (classic).
+3. Clique em "Generate new token (classic)".
+4. No campo "Note", escreva "Pendrive SENAC".
+5. Em "Expiration", escolha "No expiration" (Nao expira).
+6. Na lista embaixo, marque a caixinha escrita "repo" (isso da permissao ao codigo).
+7. Role ate o fim e clique no botao verde "Generate token".
+8. COPIE O CODIGO GERADO (comeca com ghp_...). ELE NUNCA MAIS VAI APARECER.
+   Deixe-o colado no bloco de notas por enquanto.
+
+--------------------------------------------------------------------------
+PASSO 2: Preparar seu Projeto no VS Code
+--------------------------------------------------------------------------
+1. No VS Code, abra a pasta do seu projeto.
+2. Abra o terminal do VS Code (Atalho: Ctrl + "tecla de aspa simples").
+3. Inicialize o repositorio digitando:
+   git init
+
+4. Diga ao projeto quem voce e (NAO USE --global, digite exatamente assim):
+   git config user.name "Seu Nome Completo"
+   git config user.email "seu-email-do-github@email.com"
+
+--------------------------------------------------------------------------
+PASSO 3: Conectar com o Token (A Magica do Pendrive)
+--------------------------------------------------------------------------
+1. No github.com, crie um repositorio NOVO e vazio (sem README).
+2. Pegue o nome do seu usuario e o nome do seu repositorio.
+3. No terminal do VS Code, voce vai vincular usando o Token que copiou. 
+   Digite o comando substituindo as partes em maiusculo:
+
+   git remote add origin https://SEU_USUARIO:SEU_TOKEN@github.com/SEU_USUARIO/SEU_REPO.git
+
+   Exemplo de como deve ficar:
+   git remote add origin https://mariazinha:ghp_12345ABCDE@github.com/mariazinha/programador-senac.git
+
+--------------------------------------------------------------------------
+PASSO 4: Enviar seus arquivos (O Push Final)
+--------------------------------------------------------------------------
+Agora basta fazer os comandos normais:
+   git add .
+   git commit -m "Configurando pendrive com Token"
+   git branch -M main
+   git push -u origin main
+
+* PRONTO! A senha esta salva com seguranca invisivel DENTRO do pendrive.
+  Pode trocar de PC a vontade que o Push sempre vai funcionar.
+==========================================================================
